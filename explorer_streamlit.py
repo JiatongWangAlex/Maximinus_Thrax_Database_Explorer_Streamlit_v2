@@ -228,6 +228,7 @@ def callback_literature_search():
                     (target_unique_citation_id,)
                 )
                 linked_ids = [row[0] for row in cursor.fetchall()]
+                conn.close()
                 
                 if not linked_ids:
                     st.session_state.search_results = "No inscriptions are currently cataloged under that specific reference text."
@@ -236,33 +237,14 @@ def callback_literature_search():
                     st.session_state.active_search_has_run = True
                     st.session_state["csv_mode"] = "ids"
                     
-                    # 1. Start the visual layout structure locally
-                    out_str = [
-                        f"#### Found {len(linked_ids)} matching inscription(s) via Literature Search:\n", 
-                        "_" * 70 + "\n\n"
-                    ]
+                    # Reuse your existing backend formatter just like callback_id_search
+                    ids_str = ",".join(str(x) for x in linked_ids)
+                    fetch_metadata_by_id(ids_str)
                     
-                    # 2. Batch fetch ALL dossiers at once to prevent looping lag
-                    batched_dossiers = get_inscription_report(cursor, linked_ids)
-                    
-                    # 3. Stitch the blocks together sequentially
-                    for ins_id in linked_ids:
-                        out_str.append(f"## Inscription ID {ins_id}\n")
-                        dossier_text = batched_dossiers.get(int(ins_id))
-                        
-                        if dossier_text and dossier_text != "No inscription data found.":
-                            out_str.append(dossier_text)
-                        else:
-                            out_str.append(f"_Warning: Inscription ID {ins_id} could not compile properly._")
-                            
-                        out_str.append("\n\n---\n\n")
-                    
-                    # 4. Save the single, completely stitched text asset to session state
-                    st.session_state.search_results = "".join(out_str)
+                    # Prepend your custom literature search header
+                    header = f"#### Found {len(linked_ids)} matching inscription(s) via Literature Search:\n" + ("_" * 70) + "\n\n"
+                    st.session_state.search_results = header + st.session_state.search_results
                 
-                conn.close()
-                
-                # RUN YOUR WIPE FUNCTION AT THE END! Exactly like the other callbacks do
                 commit_search_and_wipe_inputs()
                 
             except Exception as action_err:
