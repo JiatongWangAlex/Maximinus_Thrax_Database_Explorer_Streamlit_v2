@@ -458,6 +458,11 @@ st.markdown(
         font-size: 14px !important;
         font-weight: 400 !important;
     }
+
+    /* 3. Hide "Press Enter to apply" tooltip inside inputs */
+    div[data-testid="InputInstructions"] {
+        display: none !important;
+    }
     </style>
     """,
     unsafe_allow_html=True
