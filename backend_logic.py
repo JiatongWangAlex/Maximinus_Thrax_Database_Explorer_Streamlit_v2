@@ -1773,15 +1773,9 @@ def generate_active_map():
                 style="font-family: sans-serif; padding: 10px; width: 250px; max-width: 250px; min-width: 250px;"
             )
         ).add_to(mymap)
-mymap.get_root().header.add_child(folium.Element("""
+        
+        mymap.get_root().header.add_child(folium.Element("""
             <style>
-                .leaflet-popup-content {
-                    font-size: 12px !important;
-                    line-height: 1.4 !important;
-                }
-                .leaflet-control-layers {
-                    font-size: 12px !important;
-                }
                 .leaflet-tooltip {
                     width: 250px !important;
                     max-width: 250px !important;
@@ -1816,6 +1810,7 @@ mymap.get_root().header.add_child(folium.Element("""
                 }
             </style>
         """))
+
 
     range_layer = folium.FeatureGroup(name="Show Location Range for Approximate Coordinates", show=False)
     default_layer = folium.FeatureGroup(name="Inscriptions (Default View)", show=True)
