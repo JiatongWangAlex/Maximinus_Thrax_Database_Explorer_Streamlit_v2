@@ -1187,6 +1187,7 @@ def generate_person_report(p_id):
             conn.close()
 
 # SET UP BASIC DROPDOWN MENU FROM DATABASE (for Advanced Search)
+@st.cache_data(show_spinner=False)
 def get_filter_options(table, col):
     options = ["All"]
     try:
