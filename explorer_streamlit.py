@@ -356,36 +356,50 @@ elif "person_id" in query_params:
         
         st.query_params.clear() 
         generate_person_report(url_per_id)
-        
+
 # 3. Institutions/Groups/Military Units hyperlink SETUP
+
 elif "collective_id" in query_params:
+
     selected_collective_id = query_params["collective_id"]
+
     st.session_state["active_search_has_run"] = True
     st.session_state["inputs_are_dirty"] = False
     st.session_state["csv_mode"] = "ids"
-    st.session_state["active_search_where_clauses"] = []
-    st.session_state["active_search_query_params"] = {}
-    
+
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
+        
+        # Get the collective/institution name
         cursor.execute("SELECT collective_name FROM collectives WHERE collective_id = ?;", (selected_collective_id,))
         coll_name_row = cursor.fetchone()
         collective_title = coll_name_row[0] if coll_name_row else f"ID {selected_collective_id}"
-        
+
+        # Get all matching inscription IDs linked to this collective
         cursor.execute("SELECT inscription_id FROM inscriptions_and_collectives WHERE collective_id = ?;", (selected_collective_id,))
         matched_ids = [row[0] for row in cursor.fetchall()]
+
         st.session_state.active_inscription_ids = matched_ids
-        
+
         if matched_ids:
+            # FIX: Dynamically build the SQL WHERE clause and parameters for the main view query
+            placeholders = ','.join(['?'] * len(matched_ids))
+            st.session_state["active_search_where_clauses"] = [f"inscription_id IN ({placeholders})"]
+            st.session_state["active_search_query_params"] = tuple(matched_ids)
+            
             st.session_state.search_results = f"#### Filtered by Institution/Group: **{collective_title}**\nFound {len(matched_ids)} matching inscriptions."
         else:
+            # Prevent the main view from returning everything if no matches are found
+            st.session_state["active_search_where_clauses"] = ["1 = 0"]
+            st.session_state["active_search_query_params"] = ()
             st.session_state.search_results = f"No inscriptions found linked to group: **{collective_title}**."
+
         conn.close()
         st.query_params.clear()
+
     except Exception as e:
         st.error(f"Error querying collective group filter: {e}")
-
 # Object ID hyperlink SETUP
 elif "obj_id" in query_params:
     selected_obj_id = query_params["obj_id"]
