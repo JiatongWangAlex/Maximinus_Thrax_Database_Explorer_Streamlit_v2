@@ -722,15 +722,7 @@ with st.expander("Advanced Search", expanded=False):
     with col2:
         st.markdown("##### Based on People and Institutions")
         
-        try:
-            conn = get_db_connection()
-            cursor = conn.cursor()
-            cursor.execute("SELECT person_id, person_name FROM persons ORDER BY person_name ASC;")
-            db_persons = cursor.fetchall()
-            conn.close()
-            person_options = {row[0]: row[1] for row in db_persons}
-        except Exception:
-            person_options = {}
+        person_options = get_cached_person_options()
 
         st.markdown("**Advanced People Search**")
    
