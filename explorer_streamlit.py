@@ -87,6 +87,18 @@ if streamlit_cloud_path not in sys.path:
 
 from backend_logic import *
 
+@st.cache_data(show_spinner=False)
+def get_cached_person_options():
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("SELECT person_id, person_name FROM persons ORDER BY person_name ASC;")
+        db_persons = cursor.fetchall()
+        conn.close()
+        return {row[0]: row[1] for row in db_persons}
+    except Exception:
+        return {}
+             
 def commit_search_and_wipe_inputs():
     """Wipes text fields instantly after click, keeping only active results and mapping IDs."""
     inputs_to_clear = [
