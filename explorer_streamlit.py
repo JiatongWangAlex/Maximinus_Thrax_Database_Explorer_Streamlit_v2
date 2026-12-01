@@ -472,11 +472,10 @@ st.markdown(
 # Welcome Text & Instructions
 with st.expander("Click to View Site Instructions / Welcome Text", expanded=False, key="welcome_instructions_expander"):
     st.markdown("""
-## How to Use | 
-### DEVELOPMENT NOTE: This instruction manual was written for an earlier version of the webapp. I am working on a new one.
+## How to Use
 
 ### Keyword Search
-* Enter a keyword or phrase in the top bar and press the **Search Button** (note: pressing Enter alone does not work). 
+* Enter a keyword or phrase in the top bar and press the **Search Text** button (note: pressing Enter alone does not work). 
 * A report will be generated for every matching inscription containing relevant metadata.
 * It records interventions to each inscription, as well as the target, extent, and method of each intervention.
 * Every individual mentioned in an inscription is hyperlinked to their internal database record. Click on the link to explore!
@@ -484,31 +483,32 @@ with st.expander("Click to View Site Instructions / Welcome Text", expanded=Fals
 * For more information on the ancient place where an inscription was discovered, click the hyperlink to **Pleiades**, the ancient world gazetteer.
 * Over 80 percent of inscriptions in this corpus are milestones. For more information on the road segment a milestone belonged to, click the hyperlinked road segment to see its page on the **itiner-e project**.
 * Due to the nature of the corpus, all Dates are in CE / AD / d.C. 
-* Likewise, currently no separate field explaining the reason for the dating of an inscription exists due to the nature of the corpus. Every relevant inscrption is dated by internal evidence to a period during the reign of Maximinus Thrax.
+* Likewise, currently no separate field explaining the reason for the dating of an inscription exists due to the nature of the corpus. Every relevant inscription is dated by internal evidence to a period during the reign of Maximinus Thrax.
 
 ### Person Reports
 * This database tracks the attested office, group affiliation (e.g., specific military units, priestly colleges, etc.), and social status designation (specifically *rangtitels* and titles like *consularis*) of every individual appearing within the corpus, alongside the specific inscriptions where this information is attested. 
-* Generate a detailed prosopography report by copying a person's ID into the corresponding field and pressing **Enter**. You can also search for a person's ID using the **Person Name** field.
+* Generate a detailed prosopography report by copying a person's ID into the **Person Selector / Search by Person ID** field and clicking **Generate Person Report** (note: pressing Enter alone does not work). You can also search for a person's ID using the **Look up Person by Name** field.
 
-### EDCS Number
-* Have an EDCS record in mind? You can generate an inscription report using that as well, provided the inscription is in our database.
-* Insert the EDCS record number formatted as `EDCS-12345678` and click **Generate Report**.
+### EDCS / TM Number
+* Have an EDCS or Trismegistos (TM) record in mind? You can generate an inscription report using that as well, provided the inscription is in our database.
+* Insert the identifier formatted as `EDCS-12345678`, `TM 123456`, or a raw number and click **Generate Inscription Report**.
 
-### Inscription ID
-* Browsing the map and want to learn more about a specific inscription without scrolling to it in the ? Type its ID here and click **Generate Report!**
-* > **NOTE:** This will clear your original . Consider opening a new window for this if you are using complex filters.
+### Inscription ID or IDs
+* Browsing the map and want to learn more about a specific inscription without scrolling to it in the results list? Type its ID (or a comma-separated list of IDs, e.g., `1, 2, 3`) here and click **Generate Inscription Report(s)**!
+* > **NOTE:** This will clear your original search results. Consider opening a new window for this if you are using complex filters.
     
-### Lookup Person ID by Name
-* Want to search for a specific individual without using the main search bar? Insert the person's name, click the **Person Name** button, and look at the **Select Person** field to the right.
-* **Select the desired individual** before clicking the **Generate Report** button.
-  > **NOTE:** Please manually select an individual before generating a report. The default individual at the top of the selection bar is not guaranteed to be the person you have in mind. 
+### Look up Person by Name
+* Want to search for a specific individual without using the main search bar? Insert the person's name, click the **Find Person** button, and look at the **Select Person** field to the right.
+* **Select the desired individual** before clicking the **Generate Person Report** button.
+  > **NOTE:** Please manually select an individual from the dropdown menu before generating a report. 
     
 ### Interactive Map
 * Loading the map may take a second due to the size of the itiner-e roads layer.
   > **NOTE:** You must manually press the **Generate Map** button *every time* after a search or after generating a person/inscription report to display the relevant inscriptions on the map.
 * Click any dot on the map to view its details.
 * In all applicable cases, the **EDCS** record and the **Pleiades** record (for the findspot area) are hyperlinked.
-* **For milestone inscriptions:** The details popup notes that the inscription is on a milestone, names the road segment it served, and links to that segment on the **itiner-e project.** * *Note on itiner-e:* If it shows a welcome screen, click *Explore Roman Roads* to continue to the linked segment, then click *Details* on the left for more information.
+* **For milestone inscriptions:** The details popup notes that the inscription is on a milestone, names the road segment it served, and links to that segment on the **itiner-e project.** 
+  * *Note on itiner-e:* If it shows a welcome screen, click *Explore Roman Roads* to continue to the linked segment, then click *Details* on the left for more information.
 * **For non-milestone inscriptions:** The *titulorum distributio* (type of inscription) and type of support are displayed in the details popup instead of road information.
 * **For multiple inscriptions on a single object:** The popup displays the total number of inscriptions on the support and the sequence ID of your selected inscription. A sequence ID of `1` means it was the earliest inscription on the object, `2` means it was the second, etc.
   * You can see all the inscriptions on the same object in chronological order if you click on the hyperlinked inscription ID. This will open a report in a new window. 
@@ -523,23 +523,15 @@ With advanced search, you can look for multiple words by connecting them with Bo
 #### Available Filters:
 The advanced search suite offers the following filters: 
 
-Inscription Metadata:
-Inscription Relevance to Maximinus Thrax, Province, Place, Distributio Titulorum | Type of Inscription, Support Type, Context Type, Material, Status Tituli | Preservation Status, Number of Inscriptions on Object, Start Year, End Year, Search Strategy
+* **Inscription Metadata:** Inscription Relevance to Maximinus Thrax, Province, Place, Distributio Titulorum | Type of Inscription, Support Type, Context Type, Material, Status Tituli | Preservation Status, Number of Inscriptions on Object, Start Year, End Year, Search Strategy
+* **People and Institutions:** Advanced People Search, Institution/Group/Military Unit Search, Distributio Virorum | Type of People Mentioned, Attested Status Title, Attested Office/Military Role
+* **Later Modifications / Reuse:** Intervention Status, Intervention Relevance to Maximinus Thrax, Method of Intervention, Extent of Intervention, Target of Intervention
 
-People and Institutions:
-Advanced People Search, Institution/Group/Military Unit Search, Distributio Virorum | Type of People Mentioned, Attested Status Title, Attested Office/Military Role
+> **Note on the "Relevance" field:** Some physical objects bear both an inscription created during the reign of Maximinus Thrax and an earlier or later inscription. For all inscriptions explicitly mentioning Maximinus Thrax, Gaius Iulius Verus Maximus, or a military unit bearing the honorary epithet *Maximiniana*, the relevance field resolves to `Relevant`.
 
-Later Modifications / Reuse
-Intervention Status, Intervention Relevance to Maximinus Thrax, Method of Intervention, Extent of Intervention, Target of Intervention
-
-> **Note on the "Relevance?" field:** Some physical objects bear both an inscription created during the reign of Maximinus Thrax and an earlier or later inscription. For all inscriptions explicitly mentioning Maximinus Thrax, Gaius Iulius Verus Maximus, or a military unit bearing the honorary epithet *Maximiniana*, the relevance field resolves to `true`.
-
-You may also download your search conditions as an sql query
-
-### Bibliography Search
-You may now search inscriptions by their bibliography (either full or abbreviated)
-
-
+### Bibliography Search & Exports
+* Use **Search by Bibliography / Literature Search** to look up inscriptions by either full citation, author/work, or EDCS-style abbreviated citation (e.g., `CIL-02, 04886`).
+* You can export your search results as a **CSV** or **Word (.docx)** file, download your active filter conditions as an **SQL query**, or download the full **SQLite database** at the bottom of the page.
 """)
 
 # MAIN SEARCH AND PERSON AND INSCRIPTION REPORTS
