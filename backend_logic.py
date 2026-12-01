@@ -1776,6 +1776,13 @@ def generate_active_map():
         
         mymap.get_root().header.add_child(folium.Element("""
             <style>
+                .leaflet-popup-content {
+                    font-size: 12px !important;
+                    line-height: 1.4 !important;
+                }
+                .leaflet-control-layers {
+                    font-size: 12px !important;
+                }
                 .leaflet-tooltip {
                     width: 250px !important;
                     max-width: 250px !important;
